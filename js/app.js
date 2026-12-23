@@ -89,6 +89,51 @@ const CLIENT_WORK_DATA = [
     image: "assets/images/clients/amaira.jpg",
     imageAlt: "Amaira Tiles and Bathware dashboard on a tablet",
     url: `${CLIENT_SITE}/projects/amaira`
+  },
+  {
+    title: "Elite Fleet",
+    kind: "rental CRM & B2B portal",
+    line: "Runs a Dubai luxury car-rental firm, with a portal where corporate clients book at their own rates.",
+    stack: ["Fleet & leases", "B2B booking", "VAT billing"],
+    image: "assets/images/clients/elite-fleet.jpg",
+    imageAlt: "Elite Fleet website on a roadside billboard, headed Drive Dubai, Your Way",
+    url: `${CLIENT_SITE}/projects/elite-fleet`
+  },
+  {
+    title: "S&P USA",
+    kind: "commerce platform",
+    line: "Retailer website, distributor portal and online store for a healthcare brand, tied together by rewards.",
+    stack: ["Storefront", "Distributor portal", "Rewards wallet"],
+    image: "assets/images/clients/sp-usa.jpg",
+    imageAlt: "S&P USA storefront and admin screens fanned out above a laptop",
+    url: `${CLIENT_SITE}/projects/sandp-usa`
+  },
+  {
+    title: "Woohoo Media",
+    kind: "agency website",
+    line: "Loud, feed-style site for an Indian brand amplification agency.",
+    stack: ["Agency site", "Campaign showcase"],
+    image: "assets/images/clients/woohoo.jpg",
+    imageAlt: "Woohoo Media homepage on a laptop against a purple backdrop",
+    url: `${CLIENT_SITE}/projects/woohoo-media`
+  },
+  {
+    title: "Branded Doctor",
+    kind: "agency website",
+    line: "Marketing site for an agency that helps doctors get found, built around booking a strategy call.",
+    stack: ["Healthcare marketing", "Call booking"],
+    image: "assets/images/clients/branded-doctor.jpg",
+    imageAlt: "Branded Doctor homepage in a browser window and on a phone",
+    url: `${CLIENT_SITE}/projects/branded-doctor`
+  },
+  {
+    title: "RNA Regency Park",
+    kind: "society admin portal",
+    line: "One private place for a housing society's members, staff and essential contacts.",
+    stack: ["Member records", "CSV import", "Staff directory"],
+    image: "assets/images/clients/rna.jpg",
+    imageAlt: "RNA Regency Park admin login on a laptop",
+    url: `${CLIENT_SITE}/projects/rna-regency-park`
   }
 ];
 

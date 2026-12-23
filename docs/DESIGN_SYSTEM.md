@@ -127,3 +127,20 @@ See the `:root` block at the top of `styles/main.css`. Summary:
 - **Space**: `--sp-1` … `--sp-8` (4, 8, 12, 16, 24, 32, 48, 64px); `--section-y`.
 - **Elevation**: `--shadow-paper`, `--shadow-lift`, `--shadow-sticker`, `--cut-shadow`, `--cut-shadow-lift`, `--edge`.
 - **Motion**: `--ease-out`, `--ease-spring`, `--dur-1` (150ms), `--dur-2` (250ms), `--dur-3` (450ms), `--dur-4` (650ms).
+
+---
+
+## 5. Client files (Horizon View)
+
+One open manila folder beside an index card, instead of another wall of polaroids, so client work and
+personal projects read as different things.
+
+- **Index**: ARIA tabs. The open client is struck through with highlighter. At 1060px and below it becomes a
+  strip of folder tabs that swipes sideways.
+- **Folder**: every file shares one grid cell on wide screens, so switching never moves the page. On phones
+  only the open file takes up space.
+- **Prints**: 3:2. Covers are cropped to fill; screens sit whole on a mount colour sampled from their edges.
+- **Contact sheet**: film strip; the chosen frame is ringed in grease pencil (`--marker-red`).
+- **Notes**: all text sits on the 26px ruling.
+- **Motion**: prints, then notes, are slapped down in held poses (`case-drop`). Off under reduced motion.
+- **Images**: `<id>-<n>.webp` (viewer), `-m` (print) and `-t` (contact sheet). Only the open file loads.

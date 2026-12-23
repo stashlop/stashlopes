@@ -15,6 +15,7 @@ const EXPERIENCE_DATA = [
     stampTop: "SINCE",
     stampMain: "2026",
     current: true,
+    work: { href: "#client-work", label: "open the client files ↓" },
     bullets: [
       "Design websites and product UI for clients in the USA, UAE and other markets.",
       "Take each brief from research and wireframes to developer-ready handoff.",
@@ -48,92 +49,6 @@ const EXPERIENCE_DATA = [
       "Designed the interfaces, flows and prototypes the front-end was built from."
     ],
     tags: ["UI", "Interaction design"]
-  }
-];
-
-// --- Client work at Horizon View (images: horizonview.global/portfolio) ---
-const CLIENT_SITE = "https://horizonview.global";
-const CLIENT_WORK_DATA = [
-  {
-    title: "Hem Engineers",
-    kind: "company website",
-    line: "Corporate site for an Ahmedabad contractor building power lines and substations.",
-    stack: ["Astro", "TypeScript", "Design system"],
-    image: "assets/images/clients/hem-website.jpg",
-    imageAlt: "Hem Engineers homepage on a laptop, headed EHV transmission, engineered end to end",
-    url: `${CLIENT_SITE}/projects/hem-engineers`
-  },
-  {
-    title: "Jaspreet Singh Chawla",
-    kind: "film & photo portfolio",
-    line: "Editorial portfolio for a Mumbai cinematographer, with a reel wall and a 3D gear viewer.",
-    stack: ["Next.js", "React", "Three.js"],
-    image: "assets/images/clients/jaspreet.jpg",
-    imageAlt: "Red typewriter holding a page that reads: from the studio of Jaspreet Singh Chawla",
-    url: `${CLIENT_SITE}/projects/jaspreet-singh-chawla`
-  },
-  {
-    title: "Hem Engineers CRM",
-    kind: "custom CRM",
-    line: "One workspace for sales, projects, procurement, stores, finance and workforce.",
-    stack: ["Pipeline", "Stores", "Attendance", "Payroll"],
-    image: "assets/images/clients/hem-crm.jpg",
-    imageAlt: "Hem Engineers CRM on a laptop, showing the warehouse and stores screen",
-    url: `${CLIENT_SITE}/projects/hem-engineers`
-  },
-  {
-    title: "Amaira",
-    kind: "ERP, CRM & Android app",
-    line: "Follows each bathware sale from site enquiry to delivery, with an app for the field team.",
-    stack: ["Dealer orders", "Dispatch", "Field sales app"],
-    image: "assets/images/clients/amaira.jpg",
-    imageAlt: "Amaira Tiles and Bathware dashboard on a tablet",
-    url: `${CLIENT_SITE}/projects/amaira`
-  },
-  {
-    title: "Elite Fleet",
-    kind: "rental CRM & B2B portal",
-    line: "Runs a Dubai luxury car-rental firm, with a portal where corporate clients book at their own rates.",
-    stack: ["Fleet & leases", "B2B booking", "VAT billing"],
-    image: "assets/images/clients/elite-fleet.jpg",
-    imageAlt: "Elite Fleet website on a roadside billboard, headed Drive Dubai, Your Way",
-    url: `${CLIENT_SITE}/projects/elite-fleet`
-  },
-  {
-    title: "S&P USA",
-    kind: "commerce platform",
-    line: "Retailer website, distributor portal and online store for a healthcare brand, tied together by rewards.",
-    stack: ["Storefront", "Distributor portal", "Rewards wallet"],
-    image: "assets/images/clients/sp-usa.jpg",
-    imageAlt: "S&P USA storefront and admin screens fanned out above a laptop",
-    url: `${CLIENT_SITE}/projects/sandp-usa`
-  },
-  {
-    title: "Woohoo Media",
-    kind: "agency website",
-    line: "Loud, feed-style site for an Indian brand amplification agency.",
-    stack: ["Agency site", "Campaign showcase"],
-    image: "assets/images/clients/woohoo.jpg",
-    imageAlt: "Woohoo Media homepage on a laptop against a purple backdrop",
-    url: `${CLIENT_SITE}/projects/woohoo-media`
-  },
-  {
-    title: "Branded Doctor",
-    kind: "agency website",
-    line: "Marketing site for an agency that helps doctors get found, built around booking a strategy call.",
-    stack: ["Healthcare marketing", "Call booking"],
-    image: "assets/images/clients/branded-doctor.jpg",
-    imageAlt: "Branded Doctor homepage in a browser window and on a phone",
-    url: `${CLIENT_SITE}/projects/branded-doctor`
-  },
-  {
-    title: "RNA Regency Park",
-    kind: "society admin portal",
-    line: "One private place for a housing society's members, staff and essential contacts.",
-    stack: ["Member records", "CSV import", "Staff directory"],
-    image: "assets/images/clients/rna.jpg",
-    imageAlt: "RNA Regency Park admin login on a laptop",
-    url: `${CLIENT_SITE}/projects/rna-regency-park`
   }
 ];
 
@@ -397,7 +312,8 @@ class PortfolioApp {
 
   async init() {
     this.renderExperience();
-    this.renderClientWork();
+    const cases = document.getElementById("client-wall");
+    if (cases) new ClientFiles(cases).init();
     this.renderProjects();
     this.renderSkills();
     this.renderJourney();
@@ -439,30 +355,7 @@ class PortfolioApp {
           <div class="exp-tags">
             ${exp.tags.map(t => `<span class="washi">${escapeHTML(t)}</span>`).join("")}
           </div>
-        </div>
-      </article>
-    `).join("");
-  }
-
-  // --- Client work: polaroids linking to Horizon View's case studies ---
-  renderClientWork() {
-    const wall = document.getElementById("client-wall");
-    if (!wall) return;
-
-    wall.innerHTML = CLIENT_WORK_DATA.map((c, i) => `
-      <article class="project-card client-card">
-        <figure class="polaroid paste" style="--r:${i % 2 ? "1deg" : "-1deg"}">
-          <span class="tape tape-top" aria-hidden="true"></span>
-          <span class="project-badge">${escapeHTML(c.kind)}</span>
-          <span class="photo"><img src="${c.image}" alt="${escapeHTML(c.imageAlt)}" loading="lazy" /></span>
-          <figcaption>${escapeHTML(c.title)}</figcaption>
-        </figure>
-        <div class="project-note reveal">
-          <p><strong>${escapeHTML(c.line)}</strong></p>
-          <p class="project-stack">${c.stack.map(escapeHTML).join(" · ")}</p>
-          <div class="project-actions">
-            <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="tape-btn btn-red" aria-label="${escapeHTML(c.title)} — see it at Horizon View (opens in a new tab)">see it at horizon view ↗</a>
-          </div>
+          ${exp.work ? `<a href="${exp.work.href}" class="tape-btn btn-red exp-work">${escapeHTML(exp.work.label)}</a>` : ""}
         </div>
       </article>
     `).join("");
@@ -811,9 +704,9 @@ class PortfolioApp {
     const chips = document.querySelectorAll(".filter-chip");
     chips.forEach(chip => {
       chip.addEventListener("click", () => {
-        chips.forEach(c => { c.classList.remove("active"); c.setAttribute("aria-selected", "false"); });
+        chips.forEach(c => { c.classList.remove("active"); c.setAttribute("aria-pressed", "false"); });
         chip.classList.add("active");
-        chip.setAttribute("aria-selected", "true");
+        chip.setAttribute("aria-pressed", "true");
         this.filterProjects(chip.dataset.category);
         if (window.comicAudio) window.comicAudio.playZap();
       });
@@ -840,7 +733,7 @@ class PortfolioApp {
 
     // Click "THWIP!" words on empty space
     document.addEventListener("click", e => {
-      if (e.target.closest("a, button, input, textarea, label, #project-modal, .site-header")) return;
+      if (e.target.closest("a, button, input, textarea, label, dialog, #project-modal, .site-header")) return;
       spawnSfxWord(e.clientX, e.clientY);
     });
 

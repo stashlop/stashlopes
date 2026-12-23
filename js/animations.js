@@ -132,6 +132,7 @@ class ScrapbookFX {
       el.dataset.ransomed = "1";
       const rand = ScrapbookFX.rng(k * 7919 + el.textContent.length * 31);
       const text = el.textContent.trim();
+      el.setAttribute("role", "img");
       el.setAttribute("aria-label", text);
       el.textContent = "";
 

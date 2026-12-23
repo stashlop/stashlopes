@@ -36,6 +36,9 @@ magazine-scrap collage, masking tape, sticky notes, polaroids and ballpoint dood
 - Cut-out stop-motion reveals (pieces jump between hand-placed poses) and blinking live/REC indicators.
 - Torn paper edges generated per element (`clip-path`), ransom-note section labels and "pasted-in" scroll reveals (`js/animations.js`).
 - Stop-motion "boil" wobble on marker lettering via SVG turbulence filters.
+- Client files: an index beside one open manila folder per Horizon View project, with the problem, what was made,
+  a contact sheet of screens and a full-size viewer. Every folder has its own link, such as `#client-elite-fleet`
+  (`js/client-work.js`; images in `assets/images/clients/`).
 - Project notebook modal, project filters, sticky-note skills board and a ticket-stub journey.
 - Live GitHub stats and repos from the GitHub REST API (with offline fallback).
 - Little terminal (`help`, `whoami`, `internships`, `projects`, `sudo hire stash`…).

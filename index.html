@@ -16,7 +16,12 @@
   <meta property="og:url" content="https://stashlopes.vercel.app" />
   <meta property="og:title" content="Stash Lopes — Full-Stack Developer & UI/UX Designer" />
   <meta property="og:description" content="Designs in Figma. Ships web, mobile and AI apps." />
-  <meta property="og:image" content="assets/images/stash-photo.jpg" />
+  <meta property="og:image" content="https://stashlopes.vercel.app/assets/images/share-card.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Stash Lopes, full-stack developer and UI/UX designer, on a scrapbook page" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://stashlopes.vercel.app/" />
 
   <!-- Favicon -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🕸️</text></svg>" />
@@ -132,7 +137,7 @@
           <div class="sticky-note sticky-yellow hero-sticky paste" style="--r:-6deg">
             <span class="pin" aria-hidden="true"></span>
             <strong><span class="live-dot" aria-hidden="true"></span>currently:</strong><br />
-            UI/UX &amp; Full-Stack Design Intern @ <u>Horizon View</u>
+            UI/UX &amp; Full-Stack Design Intern @ <a href="#client-work">Horizon View</a>
           </div>
 
           <div class="ticket hero-ticket paste" style="--r:7deg">
@@ -237,10 +242,10 @@
         <div class="notebook-strip head-strip torn" data-tear="all">
           <h2 class="marker-title boil" id="client-work-title">HORIZON VIEW</h2>
         </div>
-        <p class="section-sub">client work from my internship</p>
+        <p class="section-sub">nine client projects, one folder each</p>
       </header>
 
-      <div class="project-wall client-wall" id="client-wall">
+      <div class="case-desk" id="client-wall">
         <!-- Rendered via JS -->
       </div>
     </section>
@@ -257,11 +262,11 @@
         <p class="section-sub">tap a photo to open the notebook</p>
       </header>
 
-      <div class="project-filters reveal" role="tablist" aria-label="Filter projects">
-        <button class="filter-chip active" data-category="all" role="tab" aria-selected="true">all</button>
-        <button class="filter-chip" data-category="ai" role="tab" aria-selected="false">AI / ML</button>
-        <button class="filter-chip" data-category="web" role="tab" aria-selected="false">web &amp; mobile</button>
-        <button class="filter-chip" data-category="cloud" role="tab" aria-selected="false">cloud &amp; devops</button>
+      <div class="project-filters reveal" role="group" aria-label="Filter projects">
+        <button class="filter-chip active" data-category="all" aria-pressed="true">all</button>
+        <button class="filter-chip" data-category="ai" aria-pressed="false">AI / ML</button>
+        <button class="filter-chip" data-category="web" aria-pressed="false">web &amp; mobile</button>
+        <button class="filter-chip" data-category="cloud" aria-pressed="false">cloud &amp; devops</button>
       </div>
 
       <div class="project-wall" id="project-wall">
@@ -465,6 +470,7 @@
         <dl class="credits-roll">
           <div><dt>Design &amp; code</dt><dd>Stash Lopes</dd></div>
           <div><dt>Project photos</dt><dd>Unsplash</dd></div>
+          <div><dt>Client screens</dt><dd>Horizon View</dd></div>
           <div><dt>Style after</dt><dd>Spider-Man: Far From Home</dd></div>
           <div><dt>Location</dt><dd>Mumbai, India</dd></div>
         </dl>
@@ -478,6 +484,7 @@
   <!-- Scripts -->
   <script src="js/sound-effects.js"></script>
   <script src="js/animations.js"></script>
+  <script src="js/client-work.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

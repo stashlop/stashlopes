@@ -13,6 +13,11 @@ magazine-scrap collage, masking tape, sticky notes, polaroids and ballpoint dood
 - **Software Development Intern — Voltic Amp Technologies** *(Mar 2025 – Oct 2025, Mumbai, 8 months)* — built and maintained production web apps across front-end and back-end.
 - **UI/UX Designer — VEARME** *(2025, Remote)* — interfaces, interaction flows and prototypes.
 
+## Client work (Horizon View)
+- **[Hem Engineers](https://horizonview.global/projects/hem-engineers)** — company website, and a custom CRM
+- **[Jaspreet Singh Chawla](https://horizonview.global/projects/jaspreet-singh-chawla)** — film and photography portfolio
+- **[Amaira](https://horizonview.global/projects/amaira)** — ERP, CRM and field sales Android app
+
 ## Projects
 - **HeroBid** — real-time multiplayer auction & battle arena (Flutter · Node/TS · Firebase)
 - **CyberQore** — retrieval-grounded SOC copilot (Python · TypeScript · multi-agent AI)
@@ -37,7 +42,8 @@ magazine-scrap collage, masking tape, sticky notes, polaroids and ballpoint dood
 - Optional Web Audio sound effects; respects `prefers-reduced-motion` (no video autoplay).
 
 ## Credits
-Project photos are from [Unsplash](https://unsplash.com) (Unsplash License). Fonts: Permanent Marker,
+Project photos are from [Unsplash](https://unsplash.com) (Unsplash License). Client work images are from
+[Horizon View](https://horizonview.global/portfolio). Fonts: Permanent Marker,
 Kalam, Caveat and Special Elite from Google Fonts.
 
 ## Local development

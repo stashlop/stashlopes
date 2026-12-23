@@ -51,6 +51,47 @@ const EXPERIENCE_DATA = [
   }
 ];
 
+// --- Client work at Horizon View (images: horizonview.global/portfolio) ---
+const CLIENT_SITE = "https://horizonview.global";
+const CLIENT_WORK_DATA = [
+  {
+    title: "Hem Engineers",
+    kind: "company website",
+    line: "Corporate site for an Ahmedabad contractor building power lines and substations.",
+    stack: ["Astro", "TypeScript", "Design system"],
+    image: "assets/images/clients/hem-website.jpg",
+    imageAlt: "Hem Engineers homepage on a laptop, headed EHV transmission, engineered end to end",
+    url: `${CLIENT_SITE}/projects/hem-engineers`
+  },
+  {
+    title: "Jaspreet Singh Chawla",
+    kind: "film & photo portfolio",
+    line: "Editorial portfolio for a Mumbai cinematographer, with a reel wall and a 3D gear viewer.",
+    stack: ["Next.js", "React", "Three.js"],
+    image: "assets/images/clients/jaspreet.jpg",
+    imageAlt: "Red typewriter holding a page that reads: from the studio of Jaspreet Singh Chawla",
+    url: `${CLIENT_SITE}/projects/jaspreet-singh-chawla`
+  },
+  {
+    title: "Hem Engineers CRM",
+    kind: "custom CRM",
+    line: "One workspace for sales, projects, procurement, stores, finance and workforce.",
+    stack: ["Pipeline", "Stores", "Attendance", "Payroll"],
+    image: "assets/images/clients/hem-crm.jpg",
+    imageAlt: "Hem Engineers CRM on a laptop, showing the warehouse and stores screen",
+    url: `${CLIENT_SITE}/projects/hem-engineers`
+  },
+  {
+    title: "Amaira",
+    kind: "ERP, CRM & Android app",
+    line: "Follows each bathware sale from site enquiry to delivery, with an app for the field team.",
+    stack: ["Dealer orders", "Dispatch", "Field sales app"],
+    image: "assets/images/clients/amaira.jpg",
+    imageAlt: "Amaira Tiles and Bathware dashboard on a tablet",
+    url: `${CLIENT_SITE}/projects/amaira`
+  }
+];
+
 // --- Projects (photos: Unsplash) ---
 // Card: name, one line, stack, links. Notebook: the idea in a sentence + what I built.
 const PROJECTS_DATA = [
@@ -311,6 +352,7 @@ class PortfolioApp {
 
   async init() {
     this.renderExperience();
+    this.renderClientWork();
     this.renderProjects();
     this.renderSkills();
     this.renderJourney();
@@ -357,6 +399,30 @@ class PortfolioApp {
     `).join("");
   }
 
+  // --- Client work: polaroids linking to Horizon View's case studies ---
+  renderClientWork() {
+    const wall = document.getElementById("client-wall");
+    if (!wall) return;
+
+    wall.innerHTML = CLIENT_WORK_DATA.map((c, i) => `
+      <article class="project-card client-card">
+        <figure class="polaroid paste" style="--r:${i % 2 ? "1deg" : "-1deg"}">
+          <span class="tape tape-top" aria-hidden="true"></span>
+          <span class="project-badge">${escapeHTML(c.kind)}</span>
+          <span class="photo"><img src="${c.image}" alt="${escapeHTML(c.imageAlt)}" loading="lazy" /></span>
+          <figcaption>${escapeHTML(c.title)}</figcaption>
+        </figure>
+        <div class="project-note reveal">
+          <p><strong>${escapeHTML(c.line)}</strong></p>
+          <p class="project-stack">${c.stack.map(escapeHTML).join(" · ")}</p>
+          <div class="project-actions">
+            <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="tape-btn btn-red" aria-label="${escapeHTML(c.title)} — see it at Horizon View (opens in a new tab)">see it at horizon view ↗</a>
+          </div>
+        </div>
+      </article>
+    `).join("");
+  }
+
   // --- Projects: polaroid wall ---
   renderProjects() {
     const wall = document.getElementById("project-wall");
@@ -394,7 +460,7 @@ class PortfolioApp {
 
   filterProjects(category) {
     const shown = [];
-    document.querySelectorAll(".project-card").forEach(card => {
+    document.querySelectorAll("#project-wall .project-card").forEach(card => {
       const show = category === "all" || card.dataset.category === category;
       card.classList.toggle("is-hidden", !show);
       if (show) shown.push(card);
@@ -805,7 +871,7 @@ class PortfolioApp {
 
     switch (cmd) {
       case "help":
-        res.innerHTML = `commands: <code>whoami</code> <code>internships</code> <code>now</code> <code>projects</code> <code>skills</code> <code>education</code> <code>awards</code> <code>contact</code> <code>sudo hire stash</code> <code>clear</code>`;
+        res.innerHTML = `commands: <code>whoami</code> <code>internships</code> <code>now</code> <code>clients</code> <code>projects</code> <code>skills</code> <code>education</code> <code>awards</code> <code>contact</code> <code>sudo hire stash</code> <code>clear</code>`;
         break;
       case "whoami":
         res.textContent = "Stash Lopes — Full-Stack Developer & UI/UX Designer · Mumbai, India · github.com/stashlop";
@@ -818,6 +884,9 @@ class PortfolioApp {
       case "now":
       case "current":
         res.innerHTML = `<span class="text-red">${escapeHTML(current.role)} @ ${escapeHTML(current.company)}</span> — and building HeroBid on the side.`;
+        break;
+      case "clients":
+        res.textContent = `Horizon View: ${CLIENT_WORK_DATA.map(c => c.title).join(" · ")}`;
         break;
       case "projects":
       case "missions":

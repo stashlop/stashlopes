@@ -142,5 +142,8 @@ personal projects read as different things.
 - **Prints**: 3:2. Covers are cropped to fill; screens sit whole on a mount colour sampled from their edges.
 - **Contact sheet**: film strip; the chosen frame is ringed in grease pencil (`--marker-red`).
 - **Notes**: all text sits on the 26px ruling.
+- **Screens**: crop dashboards to the working area so text can be read. No test records, build badges or personal
+  contact details. A picture and its caption always change together.
+- **Viewer**: one step in history, so Back closes it. Zoom shows only when the file holds more detail.
 - **Motion**: prints, then notes, are slapped down in held poses (`case-drop`). Off under reduced motion.
 - **Images**: `<id>-<n>.webp` (viewer), `-m` (print) and `-t` (contact sheet). Only the open file loads.

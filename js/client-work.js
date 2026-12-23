@@ -9,6 +9,7 @@ const CLIENT_IMAGES = "assets/images/clients";
 // Each shot is [caption, width, height, mount colour, crop?]. Image files are
 // named <id>-<n>.webp, with -m (print) and -t (contact sheet) sizes.
 // Shots with a crop position fill the print; the rest sit whole on the mount.
+// Add `part: "..."` to a client to show a "my part" note above the problem.
 const CLIENT_WORK_DATA = [
   {
     id: "jaspreet",
@@ -24,9 +25,9 @@ const CLIENT_WORK_DATA = [
     stack: ["Next.js", "React", "Three.js"],
     page: "jaspreet-singh-chawla",
     shots: [
+      ["Videography reel wall", 1100, 610, "#795258", "50% 50%"],
       ["Cover", 1600, 1200, "#2c0002", "50% 40%"],
-      ["Videography reel wall", 1140, 760, "#f1eee8"],
-      ["Stills photo book", 1140, 760, "#f2f0e9"],
+      ["Stills photo book", 1140, 760, "#eeebe6"],
       ["About page and 3D kit", 1600, 900, "#f2efe8"],
       ["Choosing an area of work", 1600, 900, "#f2efe8"]
     ]
@@ -42,14 +43,13 @@ const CLIENT_WORK_DATA = [
       "A portal where companies book at their own rates",
       "Fuel, mileage and condition logged at both ends of a rental"
     ],
-    stack: ["Fleet & leases", "B2B booking", "UAE VAT billing"],
     page: "elite-fleet",
     shots: [
-      ["Cover", 1600, 900, "#0d1306", "50% 50%"],
-      ["Availability calendar", 1140, 760, "#1a1b1f"],
-      ["Fleet and insurance compliance", 1140, 760, "#1a1b1f"],
-      ["Long-term corporate leases", 1140, 760, "#1a1b1f"],
-      ["Return inspection and deposits", 1140, 760, "#1a1b1f"]
+      ["Fleet records", 870, 576, "#f6f7f3", "0% 50%"],
+      ["The website", 1600, 900, "#0d1306", "50% 50%"],
+      ["Availability calendar", 870, 576, "#f9f9f5", "0% 50%"],
+      ["Corporate leases", 875, 420, "#f9f8f4"],
+      ["Return inspection and deposits", 870, 576, "#fbf9f6", "0% 50%"]
     ]
   },
   {
@@ -62,7 +62,6 @@ const CLIENT_WORK_DATA = [
       "A specialty picker that previews a doctor's own site",
       "Every section leads to one action: book a strategy call"
     ],
-    stack: ["Healthcare marketing", "Call booking"],
     page: "branded-doctor",
     shots: [
       ["Cover", 1600, 1200, "#e8e9f4", "50% 40%"],
@@ -77,15 +76,21 @@ const CLIENT_WORK_DATA = [
     title: "Hem Engineers",
     kind: "company website",
     place: "Ahmedabad, India",
-    problem: "The whole track record, from power lines to underground cable, lived in a slide deck.",
+    problem: "A power-line and substation contractor needed to show specialist work clearly to the companies that hire it.",
     built: [
       "Service pages for lines, substations and cabling",
       "A project portfolio you can filter by status and work type",
       "Engineering drawings generated in code as illustrations"
     ],
-    stack: ["Astro", "TypeScript", "Design system"],
+    stack: ["Astro", "TypeScript"],
     page: "hem-engineers",
-    shots: [["Homepage", 1600, 900, "#956a59", "22% 50%"]]
+    link: "Hem Engineers at Horizon View ↗",
+    shots: [
+      ["Homepage", 1280, 800, "#374148"],
+      ["Services, with drawings made in code", 1280, 800, "#fdfefe"],
+      ["Underground cabling", 1280, 800, "#fefefe"],
+      ["Cover", 1600, 900, "#956a59", "22% 50%"]
+    ]
   },
   {
     id: "hem-crm",
@@ -98,14 +103,11 @@ const CLIENT_WORK_DATA = [
       "Stores, dispatch, finance and approvals in the same place",
       "Alerts for expiring compliance records"
     ],
-    stack: ["Pipeline", "Procurement", "Attendance", "Payroll"],
     page: "hem-engineers",
     shots: [
+      ["Executive dashboard", 875, 583, "#f4f1ee", "0% 50%"],
       ["Warehouse and stores", 1600, 900, "#e7eaef"],
-      ["Executive dashboard", 1140, 760, "#e9ebf0"],
-      ["Project execution", 1140, 760, "#e9ebf0"],
-      ["Finance, approvals and compliance", 1140, 760, "#e9ecf0"],
-      ["Workforce and universal search", 1140, 760, "#e9ecf1"]
+      ["Workforce and search", 1090, 668, "#cabdbd"]
     ]
   },
   {
@@ -119,14 +121,13 @@ const CLIENT_WORK_DATA = [
       "Retailer licences checked at sign-up",
       "A rewards club and wallet shown where orders happen"
     ],
-    stack: ["Storefront", "Distributor portal", "Rewards"],
     page: "sandp-usa",
     shots: [
       ["Cover", 1600, 1200, "#e9e2d8", "50% 55%"],
-      ["Verified retailer onboarding", 1140, 760, "#f2ebe1"],
-      ["Sunny Club rewards", 1140, 760, "#f2ebe1"],
-      ["Product catalogue", 1140, 760, "#f2ebe1"],
-      ["Rewards wallet", 1140, 760, "#f2ebe1"]
+      ["Verified retailer onboarding", 1140, 760, "#ede6dd", "0% 50%"],
+      ["Sunny Club rewards", 1140, 760, "#ede6dd", "0% 50%"],
+      ["Product catalogue", 1140, 760, "#ede6dd", "0% 50%"],
+      ["Rewards wallet", 1140, 760, "#ede6dc", "0% 50%"]
     ]
   },
   {
@@ -140,13 +141,10 @@ const CLIENT_WORK_DATA = [
       "Referral rewards for plumbers and masons",
       "An Android app for the field sales team"
     ],
-    stack: ["Dealer orders", "Dispatch", "Field sales app"],
     page: "amaira",
     shots: [
+      ["Warehouses and stock", 870, 580, "#f6f7f9", "0% 50%"],
       ["Cover", 1600, 900, "#6da5ce", "0% 50%"],
-      ["Warehouses and stock", 1140, 760, "#1e1d1b"],
-      ["Dispatch tracking", 1140, 760, "#1e1d1b"],
-      ["Finance and collections", 1140, 760, "#1e1d1b"],
       ["Field app and product catalogue", 1600, 900, "#1c1b19"]
     ]
   },
@@ -161,7 +159,6 @@ const CLIENT_WORK_DATA = [
       "A filterable gallery of 29 owned social pages",
       "A rolling greeting in eleven Indian languages"
     ],
-    stack: ["Agency site", "Campaign showcase"],
     page: "woohoo-media",
     shots: [
       ["Cover", 1600, 900, "#330781", "50% 50%"],
@@ -181,14 +178,13 @@ const CLIENT_WORK_DATA = [
       "Instant search, CSV import and export",
       "A calm look that suits a residential society"
     ],
-    stack: ["Member records", "Staff directory", "CSV import"],
     page: "rna-regency-park",
     shots: [
+      ["Member management, sample data", 1512, 747, "#d3d0c6", "0% 50%"],
       ["Admin login", 1600, 900, "#322b20", "50% 50%"],
-      ["Member management, sample data", 1512, 747, "#d3d0c6"],
       ["Adding a member", 1512, 747, "#2a2927"],
-      ["Employees, sample data", 1512, 747, "#d0cec4"],
-      ["Important contacts, sample data", 1512, 743, "#d0cec4"]
+      ["Employees, sample data", 1512, 747, "#d0cec4", "0% 50%"],
+      ["Important contacts, sample data", 1512, 743, "#d0cec4", "0% 50%"]
     ]
   }
 ];
@@ -242,9 +238,10 @@ class ClientFiles {
   }
 
   fileHTML(c, i) {
-    const many = c.shots.length > 1;
+    const total = CLIENT_WORK_DATA.length;
+    const next = CLIENT_WORK_DATA[(i + 1) % total];
     return `
-      <div class="case-file" role="tabpanel" id="client-${c.id}" aria-labelledby="case-tab-${c.id}" tabindex="-1">
+      <div class="case-file" role="tabpanel" id="client-${c.id}" aria-labelledby="case-tab-${c.id}">
         <div class="case-prints">
           <figure class="case-print">
             <button type="button" class="case-stage" data-zoom aria-label="Enlarge: ${escapeHTML(c.title)}, ${escapeHTML(c.shots[0][0])}">
@@ -253,25 +250,27 @@ class ClientFiles {
             </button>
             <figcaption aria-live="polite">${escapeHTML(c.shots[0][0])}</figcaption>
           </figure>
-          ${many ? `
-          <div class="case-sheet" role="group" aria-label="Screens from ${escapeHTML(c.title)}">
+          <div class="case-sheet" style="--n:${c.shots.length}" role="group" aria-label="Screens from ${escapeHTML(c.title)}">
             ${c.shots.map((s, n) => `
               <button type="button" class="case-thumb" data-shot="${n}" aria-pressed="${n === 0}" aria-label="${escapeHTML(s[0])}">
                 <img alt="" width="88" height="66" data-src="${ClientFiles.src(c, n, "-t")}" />
               </button>`).join("")}
-          </div>` : ""}
+          </div>
         </div>
         <div class="case-notes">
           <h3>${escapeHTML(c.title)}</h3>
           <p class="case-kind">${escapeHTML(c.kind)}${c.place ? ` · ${escapeHTML(c.place)}` : ""}</p>
+          ${c.part ? `<h4>my part</h4>
+          <p>${escapeHTML(c.part)}</p>` : ""}
           <h4>the problem</h4>
           <p>${escapeHTML(c.problem)}</p>
           <h4>what we made</h4>
           <ul>${c.built.map(b => `<li>${escapeHTML(b)}</li>`).join("")}</ul>
         </div>
         <div class="case-foot">
-          <p class="case-stack">${c.stack.map(t => `<span class="washi">${escapeHTML(t)}</span>`).join("")}</p>
-          <a href="${CLIENT_SITE}/${c.page}" target="_blank" rel="noopener noreferrer" class="tape-btn btn-red">full case study ↗</a>
+          ${c.stack ? `<p class="case-stack"><span class="case-stack-label">built with</span>${c.stack.map(t => `<span class="washi">${escapeHTML(t)}</span>`).join("")}</p>` : ""}
+          <a href="${CLIENT_SITE}/${c.page}" target="_blank" rel="noopener noreferrer" class="tape-btn btn-red">${escapeHTML(c.link || "full case study ↗")}</a>
+          <button type="button" class="tape-btn btn-paper case-next" data-next>next: ${escapeHTML(next.title)} <span class="case-count">(${(i + 1) % total + 1} of ${total})</span></button>
         </div>
       </div>`;
   }
@@ -286,6 +285,24 @@ class ClientFiles {
       img.removeAttribute("data-src");
     });
     this.showShot(i, this.shot[i]);
+  }
+
+  // Swap a picture and its words together, once the new file is ready.
+  // `apply` is skipped if another swap on the same image started meanwhile.
+  async swap(img, src, apply) {
+    const holder = img.parentElement;
+    const token = (img.swapToken = (img.swapToken || 0) + 1);
+    holder.classList.add("is-loading");
+    const next = new Image();
+    next.src = src;
+    let ok = true;
+    try { await next.decode(); } catch { ok = false; }
+    if (img.swapToken !== token) return;
+    holder.classList.remove("is-loading");
+    holder.classList.toggle("is-missing", !ok);
+    apply();
+    if (ok) img.src = src;
+    else img.removeAttribute("src");
   }
 
   open(i, { quiet = false, load = true, focus = false } = {}) {
@@ -303,13 +320,13 @@ class ClientFiles {
 
     const tab = this.tabs[i];
     if (focus) tab.focus({ preventScroll: true });
-    if (quiet) return;
 
     // Keep the chosen tab in view on the sideways phone strip, without moving the page
     const strip = tab.parentElement;
     if (strip.scrollWidth > strip.clientWidth) {
-      strip.scrollTo({ left: tab.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2, behavior: this.calm() ? "auto" : "smooth" });
+      strip.scrollTo({ left: tab.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2, behavior: quiet || this.calm() ? "instant" : "smooth" });
     }
+    if (quiet) return;
     history.replaceState(null, "", `#client-${CLIENT_WORK_DATA[i].id}`);
     if (window.comicAudio) window.comicAudio.playWhoosh();
   }
@@ -325,17 +342,18 @@ class ClientFiles {
     const stage = file.querySelector(".case-stage");
     const img = stage.querySelector("img");
     this.shot[i] = n;
-
-    stage.style.backgroundColor = mount;
-    stage.setAttribute("aria-label", `Enlarge: ${c.title}, ${caption}`);
-    img.width = w;
-    img.height = h;
-    img.style.objectFit = crop ? "cover" : "contain";
-    img.style.objectPosition = crop || "50% 50%";
-    img.alt = `${c.title}: ${caption}`;
-    img.src = ClientFiles.src(c, n, "-m");
-    file.querySelector("figcaption").textContent = caption;
     file.querySelectorAll(".case-thumb").forEach((t, k) => t.setAttribute("aria-pressed", String(k === n)));
+
+    this.swap(img, ClientFiles.src(c, n, "-m"), () => {
+      stage.style.backgroundColor = mount;
+      stage.setAttribute("aria-label", `Enlarge: ${c.title}, ${caption}`);
+      img.width = w;
+      img.height = h;
+      img.style.objectFit = crop ? "cover" : "contain";
+      img.style.objectPosition = crop || "50% 50%";
+      img.alt = `${c.title}: ${caption}`;
+      file.querySelector("figcaption").textContent = caption;
+    });
   }
 
   bind() {
@@ -364,7 +382,13 @@ class ClientFiles {
       if (thumb) {
         this.showShot(this.current, Number(thumb.dataset.shot));
         if (window.comicAudio) window.comicAudio.playClick();
-      } else if (e.target.closest("[data-zoom]")) this.openViewer();
+      } else if (e.target.closest("[data-zoom]")) {
+        if (!e.target.closest(".is-missing")) this.openViewer();
+      } else if (e.target.closest("[data-next]")) {
+        this.open((this.current + 1) % this.files.length, { focus: true });
+        // On a phone the button sits below the fold of the next folder
+        if (this.root.getBoundingClientRect().top < 0) this.root.scrollIntoView({ behavior: this.calm() ? "instant" : "smooth" });
+      }
     });
 
     window.addEventListener("hashchange", () => {
@@ -382,28 +406,49 @@ class ClientFiles {
     v.setAttribute("aria-label", "Project screens");
     v.innerHTML = `
       <button type="button" class="modal-close" data-close aria-label="Close">✕</button>
-      <img alt="" />
+      <div class="case-viewer-frame"><img alt="" /></div>
+      <p class="case-viewer-caption" aria-live="polite"></p>
       <div class="case-viewer-bar">
         <button type="button" class="tape-btn btn-paper" data-step="-1">back</button>
-        <p aria-live="polite"></p>
+        <button type="button" class="tape-btn btn-gold" data-zoom-in>zoom in</button>
         <button type="button" class="tape-btn btn-paper" data-step="1">next</button>
       </div>`;
     document.body.append(v);
     this.viewer = v;
+    this.frame = v.querySelector(".case-viewer-frame");
+    this.zoomBtn = v.querySelector("[data-zoom-in]");
 
     v.addEventListener("click", e => {
       const step = e.target.closest("[data-step]");
       if (step) this.stepViewer(Number(step.dataset.step));
-      else if (e.target === v || e.target.closest("[data-close]")) v.close();
+      else if (e.target.closest("[data-zoom-in]") || e.target.closest("img")) this.zoom();
+      else if (e.target === v || e.target === this.frame || e.target.closest("[data-close]")) v.close();
     });
     v.addEventListener("keydown", e => {
+      if (this.zoomed()) return; // arrows pan a zoomed screen
       if (e.key === "ArrowRight") this.stepViewer(1);
       if (e.key === "ArrowLeft") this.stepViewer(-1);
     });
-    v.addEventListener("close", () => { document.body.style.overflow = ""; });
+
+    // The viewer is one step in history, so the phone's Back button closes it
+    v.addEventListener("close", () => {
+      document.body.style.overflow = "";
+      if (history.state && history.state.caseViewer) history.back();
+    });
+    window.addEventListener("popstate", () => {
+      if (history.state && history.state.caseViewer) return;
+      if (v.open) v.close();
+      // Going back moves focus to the address's #target just after this event; return it to the print
+      const back = this.returnFocus;
+      this.returnFocus = null;
+      if (back) setTimeout(() => back.focus({ preventScroll: true }), 60);
+    });
+    window.addEventListener("resize", () => { if (v.open) this.fitZoom(); });
 
     let startX = null;
-    v.addEventListener("touchstart", e => { startX = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    v.addEventListener("touchstart", e => {
+      startX = e.touches.length === 1 && !this.zoomed() ? e.touches[0].clientX : null;
+    }, { passive: true });
     v.addEventListener("touchend", e => {
       if (startX === null) return;
       const dx = e.changedTouches[0].clientX - startX;
@@ -411,16 +456,37 @@ class ClientFiles {
     });
   }
 
+  zoomed() {
+    return this.frame.classList.contains("is-zoomed");
+  }
+
+  zoom(on = !this.zoomed()) {
+    if (on && this.zoomBtn.hidden) return;
+    this.frame.classList.toggle("is-zoomed", on);
+    this.frame.tabIndex = on ? 0 : -1;
+    this.zoomBtn.textContent = on ? "zoom out" : "zoom in";
+    if (on) this.frame.scrollTo(0, 0);
+  }
+
+  // Offer zoom only where the file really holds more detail than the screen shows
+  fitZoom() {
+    if (this.zoomed()) return;
+    const img = this.frame.querySelector("img");
+    this.zoomBtn.hidden = !img.naturalWidth || img.naturalWidth < img.clientWidth * 1.25;
+    this.frame.classList.toggle("can-zoom", !this.zoomBtn.hidden);
+  }
+
   openViewer() {
-    this.paintViewer();
+    this.returnFocus = this.files[this.current].querySelector(".case-stage");
+    history.pushState({ caseViewer: true }, "");
     document.body.style.overflow = "hidden";
     this.viewer.showModal();
+    this.paintViewer();
     if (window.comicAudio) window.comicAudio.playWhoosh();
   }
 
   stepViewer(by) {
     const total = CLIENT_WORK_DATA[this.current].shots.length;
-    if (total < 2) return;
     this.showShot(this.current, (this.shot[this.current] + by + total) % total);
     this.paintViewer();
   }
@@ -428,13 +494,18 @@ class ClientFiles {
   paintViewer() {
     const c = CLIENT_WORK_DATA[this.current];
     const n = this.shot[this.current];
+    const total = c.shots.length;
     const [caption, w, h] = c.shots[n];
-    const img = this.viewer.querySelector("img");
-    img.width = w;
-    img.height = h;
-    img.alt = `${c.title}: ${caption}`;
-    img.src = ClientFiles.src(c, n);
-    this.viewer.querySelector("p").textContent = c.shots.length > 1 ? `${caption} (${n + 1} of ${c.shots.length})` : caption;
-    this.viewer.querySelectorAll("[data-step]").forEach(b => { b.hidden = c.shots.length < 2; });
+    const img = this.frame.querySelector("img");
+    this.zoom(false);
+    this.swap(img, ClientFiles.src(c, n), () => {
+      img.width = w;
+      img.height = h;
+      img.alt = `${c.title}: ${caption}`;
+      this.viewer.querySelector(".case-viewer-caption").textContent = `${caption} (${n + 1} of ${total})`;
+    }).then(() => {
+      this.fitZoom();
+      [n + 1, n - 1].forEach(k => { new Image().src = ClientFiles.src(c, (k + total) % total); });
+    });
   }
 }

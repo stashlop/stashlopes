@@ -1363,10 +1363,15 @@ mark.hl {
 /* --------------------------------------------------------------------------
    Client work: an index card beside one open manila folder
    -------------------------------------------------------------------------- */
+/* Pull the folder up so a client is readable on the first screen */
+#client-work { padding-top: clamp(40px, 4vw, 56px); }
+#client-work .section-head { margin-bottom: clamp(24px, 3vw, 36px); }
+#client-work .section-sub { margin-top: var(--sp-3); max-width: none; }
+
 .case-desk {
   display: grid;
-  grid-template-columns: 264px minmax(0, 1fr);
-  gap: var(--sp-6);
+  grid-template-columns: 256px minmax(0, 1fr);
+  gap: var(--sp-5);
   align-items: start;
   scroll-margin-top: 100px;
 }
@@ -1437,7 +1442,7 @@ mark.hl {
 .case-file {
   grid-area: 1 / 1;
   display: grid;
-  grid-template: "prints notes" auto "foot notes" 1fr / minmax(0, 1.5fr) minmax(0, 1fr);
+  grid-template: "prints notes" auto "foot notes" 1fr / minmax(0, 1.7fr) minmax(0, 1fr);
   gap: var(--sp-5);
   align-items: start;
   min-width: 0;
@@ -1513,8 +1518,9 @@ mark.hl {
 /* Contact sheet: a strip of film */
 .case-sheet {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
   gap: 6px;
+  width: calc(var(--n) * 20%);
   padding: 16px 8px;
   background: var(--credits);
   background-image:
@@ -1603,12 +1609,32 @@ mark.hl {
 
 .case-foot {
   grid-area: foot;
-  display: grid;
-  justify-items: start;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: var(--sp-4);
 }
 
-.case-stack { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: 0; line-height: 1.4; }
+.case-stack-label { font-family: var(--font-type); font-size: var(--fs-meta); }
+.case-count { white-space: nowrap; }
+
+/* A file that is still on its way, and one that never arrived */
+.is-loading > img { opacity: 0.35; transition: opacity 0.2s ease 0.25s; }
+.is-missing { background: var(--paper-warm) !important; cursor: default; }
+.is-missing > img,
+.is-missing .case-zoom { visibility: hidden; }
+.is-missing::after {
+  content: "this screen didn't load";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  font-family: var(--font-hand);
+  font-size: var(--fs-body);
+  color: var(--ink);
+}
+
+.case-stack { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); width: 100%; margin: 0; line-height: 1.4; }
 
 .exp-work { margin-top: 20px; }
 
@@ -1626,15 +1652,29 @@ mark.hl {
 
 .case-viewer[open] {
   display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
-  gap: var(--sp-4);
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  gap: var(--sp-3);
   justify-items: center;
   align-items: center;
 }
 
 .case-viewer::backdrop { background: rgba(15, 13, 12, 0.93); }
 
-.case-viewer > img {
+.case-viewer-frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.can-zoom img { cursor: zoom-in; }
+.case-viewer-frame.is-zoomed { place-items: start; overflow: auto; overscroll-behavior: contain; }
+.case-viewer-frame.is-zoomed img { max-width: 280%; max-height: none; cursor: zoom-out; }
+
+.case-viewer-frame img {
   width: auto;
   height: auto;
   max-width: 100%;
@@ -1644,7 +1684,7 @@ mark.hl {
   box-shadow: var(--shadow-lift);
 }
 
-.case-viewer .modal-close { position: absolute; top: 14px; right: 14px; float: none; margin: 0; }
+.case-viewer .modal-close { z-index: 1; position: absolute; top: 14px; right: 14px; float: none; margin: 0; }
 
 .case-viewer-bar {
   display: flex;
@@ -1654,8 +1694,7 @@ mark.hl {
   width: 100%;
 }
 
-.case-viewer-bar p {
-  flex: 0 1 420px;
+.case-viewer-caption {
   margin: 0;
   text-align: center;
   font-family: var(--font-script);
@@ -3021,6 +3060,7 @@ mark.hl {
   .case-file { grid-template: "prints" auto "notes" auto "foot" auto / minmax(0, 1fr); gap: var(--sp-5); padding: var(--sp-4); }
   .case-file:not(.is-open) { display: none; }
   .case-notes { padding: 22px 18px 24px 46px; background-position: -10px 0, 0 20px; }
+  .case-next { width: 100%; }
   .case-viewer-bar .tape-btn { padding-inline: 14px; font-size: 0.95rem; }
 
   .project-wall { grid-template-columns: 1fr; gap: var(--sp-7); }

@@ -1360,6 +1360,11 @@ mark.hl {
 
 .project-card.is-hidden { display: none; }
 
+/* Client work: two wide prints per row, so the screens in them stay readable */
+.client-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.client-card { cursor: default; }
+.client-card .polaroid img { aspect-ratio: 16 / 9; }
+
 /* --------------------------------------------------------------------------
    Skills board
    -------------------------------------------------------------------------- */

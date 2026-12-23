@@ -47,10 +47,14 @@ magazine-scrap collage, masking tape, sticky notes, polaroids and ballpoint dood
   cut-out of Stash on a scrapbook collage, with the title slapping in and comic-red blink frames. Plays
   once when scrolled into view, then shows a "the end?" card with replay.
   Files live in `assets/video/` (`outro.webm`, `outro.mp4`, `outro-poster.jpg`).
+- Background song (`js/music.js`): fades in on the first click, with an off switch in the header that is remembered.
 - Optional Web Audio sound effects; respects `prefers-reduced-motion` (no video autoplay).
 
 ## Credits
-Project photos are from [Unsplash](https://unsplash.com) (Unsplash License). Client work images are from
+
+- Music: [Chill lofi inspired](https://opengameart.org/content/chill-lofi-inspired) by omfgdude,
+  [loop edit](https://opengameart.org/content/chill-lofi-inspired-loop-edit) by qubodup. Both CC0.
+- Project photos are from [Unsplash](https://unsplash.com) (Unsplash License). Client work images are from
 [Horizon View](https://horizonview.global/portfolio). Fonts: Permanent Marker,
 Kalam, Caveat and Special Elite from Google Fonts.
 

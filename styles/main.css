@@ -1360,8 +1360,8 @@ mark.hl {
 
 .project-card.is-hidden { display: none; }
 
-/* Client work: two wide prints per row, so the screens in them stay readable */
-.client-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* Client work: three prints per row, two on smaller screens */
+.client-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .client-card { cursor: default; }
 .client-card .polaroid img { aspect-ratio: 16 / 9; }
 
@@ -2582,6 +2582,7 @@ mark.hl {
   .logo-name { font-size: 1.05rem; }
 }
 @media (max-width: 1060px) {
+  .client-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .github-grid { grid-template-columns: 1fr 1fr; }
   .github-stats { grid-column: 1 / -1; grid-template-columns: repeat(3, 1fr); }
 }

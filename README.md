@@ -17,6 +17,11 @@ magazine-scrap collage, masking tape, sticky notes, polaroids and ballpoint dood
 - **[Hem Engineers](https://horizonview.global/projects/hem-engineers)** — company website, and a custom CRM
 - **[Jaspreet Singh Chawla](https://horizonview.global/projects/jaspreet-singh-chawla)** — film and photography portfolio
 - **[Amaira](https://horizonview.global/projects/amaira)** — ERP, CRM and field sales Android app
+- **[Elite Fleet](https://horizonview.global/projects/elite-fleet)** — rental CRM and B2B booking portal
+- **[S&P USA](https://horizonview.global/projects/sandp-usa)** — commerce platform with distributor portal and rewards
+- **[Woohoo Media](https://horizonview.global/projects/woohoo-media)** — agency website
+- **[Branded Doctor](https://horizonview.global/projects/branded-doctor)** — agency website
+- **[RNA Regency Park](https://horizonview.global/projects/rna-regency-park)** — housing society admin portal
 
 ## Projects
 - **HeroBid** — real-time multiplayer auction & battle arena (Flutter · Node/TS · Firebase)
